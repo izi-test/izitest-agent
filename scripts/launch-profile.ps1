@@ -1,7 +1,7 @@
 # IziTest Agent — Launch Chrome with a named profile (Windows)
 # Usage: powershell -ExecutionPolicy Bypass -File scripts\launch-profile.ps1 <profile-name>
 # Each profile gets its own user data directory = isolated cookies, sessions, history.
-# The same as launch-profile.sh on macOS / Linux.
+# The same as launch-profile.sh on macOS.
 # Starts Google Chrome, or Microsoft Edge (which Windows already has) where Chrome is not installed.
 
 param([string]$ProfileName = "default")
