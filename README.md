@@ -64,11 +64,13 @@ only.
 
 ## Quick start
 
-**You need** Node.js 22.12 or newer, Google Chrome and git. To have tests written by an agent: Claude
-Code (or another MCP client). For the Dolibarr demo: Docker.
+**You need** Node.js 22.12 or newer, Google Chrome — or Microsoft Edge, checked on Windows — and
+git. To have tests written by an agent: Claude Code (or another MCP client). For the Dolibarr
+demo: Docker.
 
-**On Windows**, git is optional, Microsoft Edge can stand in for Chrome, and the terminal and a
-few commands differ: read [On Windows](docs/installation.md#on-windows) first.
+**On Windows**, git is optional (*Download ZIP* does), Edge is already there, and the terminal
+and a few commands differ (`npm.cmd` in PowerShell, `%IZITEST_TOKEN%` in Command Prompt): read
+[On Windows](docs/installation.md#on-windows) first.
 
 **1. Install and build** (the server, its dashboard and the extension):
 
@@ -80,6 +82,10 @@ npm run setup
 
 **2. Load the extension in Chrome**: open `chrome://extensions`, turn on *Developer mode*, click
 *Load unpacked* and choose the `extension/dist` folder. Later builds reload it by themselves.
+In Edge, the address is `edge://extensions`, and the two buttons are elsewhere:
+[where they are](docs/installation.md#what-to-install). On a computer whose browser may not have
+extensions, skip this step: [the headless browser](docs/installation.md#5-replay-without-windows-optional)
+is enough.
 
 **3. Start the server**, then open the dashboard at <http://127.0.0.1:3467>:
 
@@ -95,8 +101,11 @@ claude mcp add --transport sse -s local izitest-agent http://127.0.0.1:3467/sse 
 
 Without `IZITEST_TOKEN` on the server, drop the `-H …` part; with it, a client that does not send
 it gets 403. The token is a value you make up (`openssl rand -hex 32`): see
-[the token](docs/installation.md#the-token-izitest_token). The agent then finds or creates the app's project with `list_projects` and
-`create_project`. More in [installation](docs/installation.md#4-connect-your-agent).
+[the token](docs/installation.md#the-token-izitest_token). On Windows the command reads
+`%IZITEST_TOKEN%` in Command Prompt, and the token is made without `openssl`:
+[the token, on Windows](docs/installation.md#the-token-on-windows). The agent then finds or
+creates the app's project with `list_projects` and `create_project`. More in
+[installation](docs/installation.md#4-connect-your-agent).
 
 The dashboard's own agent (*New test → AI Agent*, *Propose scenarios*) is set in *Settings*: a
 CLI (Claude Code, Gemini, GitHub Copilot, OpenCode) with its model, or the CLI's default, or a model
@@ -125,19 +134,22 @@ version before the latest, so that upgrading it is a real maintenance case for y
 | | |
 |---|---|
 | [Introduction](docs/introduction.md) | Why an agent writes the tests and IziTest replays them |
-| [Installation](docs/installation.md) | Every step, the ports, starting the server in the background |
+| [Installation](docs/installation.md) | Every step, the ports, starting the server in the background, and what changes on Windows |
 | [Usage](docs/usage.md) | From a requirement to a campaign |
 | [MCP tools](docs/mcp-tools.md) | Every tool an agent can call: recording, assertions, datasets, connectors, campaigns |
 | [Configuration](docs/configuration.md) | Environment variables, ports, the extension's settings |
 | [Live view](docs/live-view.md) | Watching an agent or a test in its browser |
 | [Parallel sessions](docs/parallel-sessions.md) | Several agents at once, each in its own window |
+| [Several accounts](docs/multi-account.md) | A browser profile per user of the application (an administrator, a customer) |
+| [Driving the browser](docs/browser-tools.md) | What to ask an agent with the basic tools: go to, click, fill, read |
+| [Iframes](docs/iframes.md) | What works in an iframe, those of another site included |
 | [Security](docs/security.md) | What can reach the server, the token |
 | [Troubleshooting](docs/troubleshooting.md) | When something does not connect |
 
 ## Status
 
-IziTest is young. It is used on real applications, and it still has rough edges: Chrome only,
-an interface in English, PDF documents not read yet. Issues and feedback are welcome.
+IziTest is young. It is used on real applications, and it still has rough edges: Chrome and Edge
+only, an interface in English, PDF documents not read yet. Issues and feedback are welcome.
 
 To work on it: `npm test` runs the server's and the extension's test suites;
 `npm --prefix mcp-server run dev:frontend` serves the dashboard with hot reload on port 5175.
@@ -152,9 +164,13 @@ non-conformité quand l'application ne fait pas ce que l'exigence attend, analys
 propose des réparations. Il lit les exigences d'un fichier, de Jira ou de GitHub Issues, envoie les
 résultats à Xray, et exporte les tests en Gherkin et en Playwright.
 
-Pour l'installer : `npm run setup`, l'extension `extension/dist` chargée dans Chrome, `npm start`,
-puis le tableau de bord sur <http://127.0.0.1:3467>. Pour l'essayer sur une vraie application :
-[demo/dolibarr](demo/dolibarr).
+Pour l'installer : `npm run setup`, l'extension `extension/dist` chargée dans Chrome (ou dans
+Edge), `npm start`, puis le tableau de bord sur <http://127.0.0.1:3467>. Pour l'essayer sur une
+vraie application : [demo/dolibarr](demo/dolibarr).
+
+Sous Windows, git n'est pas nécessaire, Edge peut remplacer Chrome, et le terminal et quelques
+commandes changent : lire d'abord [On Windows](docs/installation.md#on-windows) (en anglais,
+comme le reste de la documentation).
 
 ## License
 
